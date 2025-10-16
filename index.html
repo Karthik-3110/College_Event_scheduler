@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Event Scheduler & Reminder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Home Page -->
+    <div id="home-page" class="page home-page">
+        <header class="home-header">
+            <nav class="home-nav">
+                <div class="logo" style="font-size: 40px;">College event schedule</div>
+                <div class="nav-links">
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#testimonials" class="nav-link">Testimonials</a>
+                    <a href="#" class="nav-link" id="home-login">Login</a>
+                </div>
+            </nav>
+        </header>
+        
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Streamline Your College Events</h1>
+                    <p>Effortlessly manage, schedule, and track all college events in one place. Never miss an important deadline or activity again.</p>
+                    <div class="hero-buttons">
+                        <button class="btn-hero btn-primary-hero" id="home-get-started">Get Started</button>
+                        <button class="btn-hero btn-secondary-hero" id="home-learn-more">Learn More</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <!-- Placeholder image -->
+                    <div style="background-image: url(event\ management.jpg);background-size: contain;background-repeat: no-repeat; width: 72%; height: 300px; display: flex; align-items: center; justify-content: center;position: relative;left: 200px;">
+                        <span style="font-size: 18px; color: rgba(255,255,255,0.7);"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="features-section" id="features">
+            <div class="features-container">
+                <div class="section-title">
+                    <h2>Powerful Features</h2>
+                    <p>Everything you need to manage college events efficiently</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📅</div>
+                        <h3>Event Scheduling</h3>
+                        <p>Easily create and schedule events with date, time, and location details.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔔</div>
+                        <h3>Smart Reminders</h3>
+                        <p>Get timely notifications so you never miss an important event or deadline.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👥</div>
+                        <h3>Team Collaboration</h3>
+                        <p>College teams can coordinate and manage their events seamlessly.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3>Access Anywhere</h3>
+                        <p>Access your events from any device with a responsive design.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Secure Access</h3>
+                        <p>Your data is safe with our secure authentication system.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Event Analytics</h3>
+                        <p>Track participation and engagement with your events.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="testimonials-section" id="testimonials">
+            <div class="testimonials-container">
+                <div class="section-title">
+                    <h2>What Users Say</h2>
+                    <p>Hear from students and teams who use our platform</p>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "This platform has completely transformed how our student club manages events. We're more organized than ever!"
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">YM</div>
+                            <div class="author-info">
+                                <h4>Yuvraj Mudaliar</h4>
+                                <p>Student Club President</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "I appreciate how this system simplifies event coordination across departments."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">NK</div>
+                            <div class="author-info">
+                                <h4>Nikitha Kumar</h4>
+                                <p>Student</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "I never miss assignment deadlines or club meetings anymore thanks to the smart reminder system."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">DM</div>
+                            <div class="author-info">
+                                <h4>Dhrithi Mudaliar</h4>
+                                <p>IEEE President</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="cta-section">
+            <div class="cta-container">
+                <h2>Ready to Get Organized?</h2>
+                <p>Join hundreds of students and teams who are already managing their events efficiently.</p>
+                <button class="btn-hero btn-primary-hero" id="cta-get-started">Create Your Account Now</button>
+            </div>
+        </section>
+        
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-links">
+                    <a href="about.html" class="footer-link">About</a>
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                    <a href="contact.html" class="footer-link">Contact</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2025 College Event Scheduler. All rights reserved.
+                </div>
+            </div>
+        </footer>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const getStartedButtons = document.querySelectorAll('#home-get-started, #cta-get-started');
+        getStartedButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Redirect to index.html (registration page)
+                window.location.href = "index2.html";
+            });
+        });
+        
+        document.getElementById('home-login').addEventListener('click', function(e) {
+            e.preventDefault();
+            // Redirect to index.html (login page)
+            window.location.href = "index2.html";
+        });
+        
+        document.getElementById('home-learn-more').addEventListener('click', function() {
+            document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+</script>
+
+</body>
+</html>

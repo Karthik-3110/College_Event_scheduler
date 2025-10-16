@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Event Scheduler & Reminder</title>
+    <link rel="stylesheet" href="styleindex2.css">
+</head>
+<body>
+    <div id="login-page" class="page">
+        <div class="login-container">
+            <div class="login-card">
+                <h1>College Event Scheduler</h1>
+                <p>Manage and view college events efficiently</p>
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="user-type">I am a:</label>
+                        <select id="user-type">
+                            <option value="student">Student</option>
+                            <option value="team">College Team</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                
+                <div class="register-link">
+                    <p>Don't have an account? <a href="#" id="show-register">Register here</a></p>
+                </div>
+
+                <div id="admin-buttons">
+                    <p style="font-size: 12px; color: #666; margin-bottom: 10px; text-align: center;">Welcome to College Event Scheduler!</p>
+                    <div style="display: flex; gap: 5px; justify-content: center; flex-wrap: wrap;">
+                        <button id="show-accounts" class="btn-secondary" style="font-size: 12px; padding: 5px 10px;"></button>
+                        <button id="reset-data" class="btn-danger" style="font-size: 12px; padding: 5px 10px;"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="register-page" class="page hidden">
+        <div class="login-container">
+            <div class="login-card">
+                <h1>Create Account</h1>
+                <p style="text-align: center; color: #7f8c8d; margin-bottom: 20px; font-size: 14px;">
+                    Note: Team accounts can only be created by administrators. Please contact your administrator for team account creation.
+                </p>
+                
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" required placeholder="xyz@gst.sies.edu.in">
+                        <small style="color: #7f8c8d; font-size: 12px;">Must be a valid college email address</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-name">Full Name</label>
+                        <input type="text" id="reg-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-user-type">Account Type:</label>
+                        <select id="reg-user-type">
+                            <option value="student">Student</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Register as Student</button>
+                </form>
+                
+                <div class="register-link">
+                    <p>Already have an account? <a href="#" id="show-login">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="student-dashboard" class="page hidden">
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1>Student Dashboard</h1>
+                <div class="user-info">
+                    <span id="student-name"></span>
+                    <button id="student-logout" class="btn-secondary">Logout</button>
+                </div>
+            </div>
+        </header>
+        
+        <div class="container">
+            <div class="dashboard-content">
+                <div class="sidebar">
+                    <div class="profile-summary">
+                        <div class="profile-avatar" id="student-avatar">S</div>
+                        <div class="profile-info">
+                            <h4 id="student-profile-name"></h4>
+                            <p id="student-profile-email"></p>
+                        </div>
+                    </div>
+                    <h3>Navigation</h3>
+                    <ul class="nav-menu">
+                        <li><a href="#" class="nav-link active" data-tab="view-events">View Events</a></li>
+                        <li><a href="#" class="nav-link" data-tab="personal-events">My Events</a></li>
+                        <li><a href="#" class="nav-link" data-tab="create-personal">Create Personal Event</a></li>
+                        <li><a href="#" class="nav-link" data-tab="student-profile">My Profile</a></li>
+                        <li><a href="#" class="nav-link" data-tab="student-feedback">Feedback</a></li>
+                    </ul>
+                </div>
+                
+                <div class="main-content">
+                    <div class="announcements-section">
+                        <h3>College Announcements</h3>
+                        <div id="student-announcements">
+                            </div>
+                    </div>
+                    
+                    <div id="view-events" class="tab-content active">
+                        <h2>All College Events</h2>
+                        
+                        <div class="search-section">
+                            <h3>Search Events</h3>
+                            <form id="search-events-form" class="search-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="search-date">Date</label>
+                                        <input type="date" id="search-date">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="search-time">Time Range</label>
+                                        <select id="search-time">
+                                            <option value="all">All Day</option>
+                                            <option value="morning">Morning (6AM-12PM)</option>
+                                            <option value="afternoon">Afternoon (12PM-5PM)</option>
+                                            <option value="evening">Evening (5PM-10PM)</option>
+                                            <option value="night">Night (10PM-6AM)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="btn-primary">Search Events</button>
+                                    <button type="button" id="clear-search" class="btn-secondary">Show All</button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <div class="events-container" id="all-events-list">
+                            </div>
+                    </div>
+                    
+                    <div id="personal-events" class="tab-content">
+                        <h2>My Personal Events</h2>
+                        <div class="events-container" id="personal-events-list">
+                            </div>
+                    </div>
+                    
+                    <div id="create-personal" class="tab-content">
+                        <h2>Create Personal Event</h2>
+                        <form id="create-personal-event-form">
+                            <div class="form-group">
+                                <label for="personal-title">Event Title</label>
+                                <input type="text" id="personal-title" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="personal-description">Description</label>
+                                <textarea id="personal-description" rows="3"></textarea>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="personal-date">Date</label>
+                                    <input type="date" id="personal-date" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="personal-time">Time</label>
+                                    <input type="time" id="personal-time" required>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary">Create Event</button>
+                        </form>
+                    </div>
+                    
+                    <div id="student-profile" class="tab-content">
+                        <h2>My Profile</h2>
+                        <div class="profile-container">
+                            <div class="profile-header">
+                                <div class="profile-avatar-large" id="student-profile-avatar">S</div>
+                                <div class="profile-details">
+                                    <h3 id="student-profile-fullname"></h3>
+                                    <p id="student-profile-email-full"></p>
+                                    <p>Account Type: Student</p>
+                                </div>
+                            </div>
+                            
+                            <div class="profile-form">
+                                <h3>Edit Profile Information</h3>
+                                <form id="student-profile-form">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="student-profile-name-input">Full Name</label>
+                                            <input type="text" id="student-profile-name-input" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="student-profile-phone">Phone Number</label>
+                                            <input type="tel" id="student-profile-phone">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="student-profile-department">Department</label>
+                                            <input type="text" id="student-profile-department">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="student-profile-year">Year of Study</label>
+                                            <select id="student-profile-year">
+                                                <option value="">Select Year</option>
+                                                <option value="1">First Year</option>
+                                                <option value="2">Second Year</option>
+                                                <option value="3">Third Year</option>
+                                                <option value="4">Fourth Year</option>
+                                                <option value="5">Fifth Year</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="student-profile-bio">Bio/Description</label>
+                                        <textarea id="student-profile-bio" rows="4" placeholder="Tell us about yourself..."></textarea>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn-primary">Update Profile</button>
+                                </form>
+                            </div>
+                            
+                            <div class="profile-stats">
+                                <h3>My Event Statistics</h3>
+                                <div class="stats-grid">
+                                    <div class="stat-card">
+                                        <div class="stat-number" id="student-total-events">0</div>
+                                        <div class="stat-label">Total Events</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-number" id="student-upcoming-events">0</div>
+                                        <div class="stat-label">Upcoming Events</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-number" id="student-past-events">0</div>
+                                        <div class="stat-label">Past Events</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="student-feedback" class="tab-content">
+                        <h2>Feedback & Support</h2>
+                        <div class="feedback-container">
+                            <div class="feedback-info">
+                                <h3>We Value Your Feedback</h3>
+                                <p>Your suggestions help us improve the platform. Please share your thoughts, report issues, or suggest new features.</p>
+                                
+                                <div class="contact-methods">
+                                    <div class="contact-method">
+                                        <h4>Email Support</h4>
+                                        <p>collegeevent.support@gmail.com</p>
+                                    </div>
+                                    <div class="contact-method">
+                                        <h4>Response Time</h4>
+                                        <p>We typically respond within 24 hours</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <form id="student-feedback-form" class="feedback-form">
+                                <div class="form-group">
+                                    <label for="student-feedback-subject">Subject</label>
+                                    <input type="text" id="student-feedback-subject" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="student-feedback-type">Feedback Type</label>
+                                    <select id="student-feedback-type">
+                                        <option value="suggestion">Suggestion</option>
+                                        <option value="bug">Bug Report</option>
+                                        <option value="feature">Feature Request</option>
+                                        <option value="general">General Feedback</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="student-feedback-message">Your Message</label>
+                                    <textarea id="student-feedback-message" rows="6" required></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn-primary">Submit Feedback</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="team-dashboard" class="page hidden">
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1>Team Dashboard</h1>
+                <div class="user-info">
+                    <span id="team-name"></span>
+                    <button id="team-logout" class="btn-secondary">Logout</button>
+                </div>
+            </div>
+        </header>
+        
+        <div class="container">
+            <div class="dashboard-content">
+                <div class="sidebar">
+                    <div class="profile-summary">
+                        <div class="profile-avatar" id="team-avatar">T</div>
+                        <div class="profile-info">
+                            <h4 id="team-profile-name"></h4>
+                            <p id="team-profile-email"></p>
+                        </div>
+                    </div>
+                    <h3>Navigation</h3>
+                    <ul class="nav-menu">
+                        <li><a href="#" class="nav-link active" data-tab="team-events">Our Events</a></li>
+                        <li><a href="#" class="nav-link" data-tab="create-team">Create Team Event</a></li>
+                        <li><a href="#" class="nav-link" data-tab="team-profile">Team Profile</a></li>
+                        <li><a href="#" class="nav-link" data-tab="team-messages">Messages</a></li>
+                        <li><a href="#" class="nav-link" data-tab="team-feedback">Feedback</a></li>
+                    </ul>
+                </div>
+                
+                <div class="main-content">
+                    <div class="announcements-section">
+                        <h3>College Announcements</h3>
+                        <div id="team-announcements">
+                            </div>
+                    </div>
+                    
+                    <div id="team-events" class="tab-content active">
+                        <h2>Our Team Events</h2>
+                        
+                        <div class="search-section">
+                            <h3>Search Our Events</h3>
+                            <form id="search-team-events-form" class="search-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="search-team-date">Date</label>
+                                        <input type="date" id="search-team-date">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="search-team-time">Time Range</label>
+                                        <select id="search-team-time">
+                                            <option value="all">All Day</option>
+                                            <option value="morning">Morning (6AM-12PM)</option>
+                                            <option value="afternoon">Afternoon (12PM-5PM)</option>
+                                            <option value="evening">Evening (5PM-10PM)</option>
+                                            <option value="night">Night (10PM-6AM)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="btn-primary">Search Events</button>
+                                    <button type="button" id="clear-team-search" class="btn-secondary">Show All</button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <div class="events-container" id="team-events-list">
+                            </div>
+                    </div>
+                    
+                    <div id="create-team" class="tab-content">
+                        <h2>Create Team Event</h2>
+                        <form id="create-team-event-form">
+                            <div class="form-group">
+                                <label for="team-title">Event Title</label>
+                                <input type="text" id="team-title" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="team-description">Description</label>
+                                <textarea id="team-description" rows="3"></textarea>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="team-date">Date</label>
+                                    <input type="date" id="team-date" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="team-time">Time</label>
+                                    <input type="time" id="team-time" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="team-location">Location</label>
+                                <input type="text" id="team-location">
+                            </div>
+                            
+                            <button type="submit" class="btn-primary">Create Event</button>
+                        </form>
+                    </div>
+                    
+                    <div id="team-profile" class="tab-content">
+                        <h2>Team Profile</h2>
+                        <div class="profile-container">
+                            <div class="profile-header">
+                                <div class="profile-avatar-large" id="team-profile-avatar">T</div>
+                                <div class="profile-details">
+                                    <h3 id="team-profile-fullname"></h3>
+                                    <p id="team-profile-email-full"></p>
+                                    <p>Account Type: Team</p>
+                                    <p>Team Code: <span id="team-profile-code"></span></p>
+                                </div>
+                            </div>
+                            
+                            <div class="profile-form">
+                                <h3>Edit Team Information</h3>
+                                <form id="team-profile-form">
+                                    <div class="form-group">
+                                        <label for="team-profile-name-input">Team Name</label>
+                                        <input type="text" id="team-profile-name-input" required>
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="team-profile-contact">Contact Person</label>
+                                            <input type="text" id="team-profile-contact">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="team-profile-phone">Phone Number</label>
+                                            <input type="tel" id="team-profile-phone">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="team-profile-description">Team Description</label>
+                                        <textarea id="team-profile-description" rows="4" placeholder="Describe your team..."></textarea>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn-primary">Update Profile</button>
+                                </form>
+                            </div>
+                            
+                            <div class="profile-stats">
+                                <h3>Team Event Statistics</h3>
+                                <div class="stats-grid">
+                                    <div class="stat-card">
+                                        <div class="stat-number" id="team-total-events">0</div>
+                                        <div class="stat-label">Total Events</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-number" id="team-upcoming-events">0</div>
+                                        <div class="stat-label">Upcoming Events</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-number" id="team-past-events">0</div>
+                                        <div class="stat-label">Past Events</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="team-messages" class="tab-content">
+                        <h2>Messages from Students</h2>
+                        <div class="messages-container" id="team-messages-list">
+                            </div>
+                    </div>
+                    
+                    <div id="team-feedback" class="tab-content">
+                        <h2>Feedback & Support</h2>
+                        <div class="feedback-container">
+                            <div class="feedback-info">
+                                <h3>We Value Your Feedback</h3>
+                                <p>Your suggestions help us improve the platform. Please share your thoughts, report issues, or suggest new features.</p>
+                                
+                                <div class="contact-methods">
+                                    <div class="contact-method">
+                                        <h4>Email Support</h4>
+                                        <p>collegeevent.support@gmail.com</p>
+                                    </div>
+                                    <div class="contact-method">
+                                        <h4>Response Time</h4>
+                                        <p>We typically respond within 24 hours</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <form id="team-feedback-form" class="feedback-form">
+                                <div class="form-group">
+                                    <label for="team-feedback-subject">Subject</label>
+                                    <input type="text" id="team-feedback-subject" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="team-feedback-type">Feedback Type</label>
+                                    <select id="team-feedback-type">
+                                        <option value="suggestion">Suggestion</option>
+                                        <option value="bug">Bug Report</option>
+                                        <option value="feature">Feature Request</option>
+                                        <option value="general">General Feedback</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="team-feedback-message">Your Message</label>
+                                    <textarea id="team-feedback-message" rows="6" required></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn-primary">Submit Feedback</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="admin-dashboard" class="page hidden">
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1>Admin Dashboard</h1>
+                <div class="user-info">
+                    <span id="admin-name"></span>
+                    <button id="admin-logout" class="btn-secondary">Logout</button>
+                </div>
+            </div>
+        </header>
+        
+        <div class="container">
+            <div class="dashboard-content">
+                <div class="sidebar">
+                    <div class="profile-summary">
+                        <div class="profile-avatar" id="admin-avatar">A</div>
+                        <div class="profile-info">
+                            <h4 id="admin-profile-name"></h4>
+                            <p id="admin-profile-email"></p>
+                        </div>
+                    </div>
+                    <h3>Navigation</h3>
+                    <ul class="nav-menu">
+                        <li><a href="#" class="nav-link active" data-tab="admin-users">User Management</a></li>
+                        <li><a href="#" class="nav-link" data-tab="admin-events">Event Management</a></li>
+                        <li><a href="#" class="nav-link" data-tab="admin-announcements-tab">Announcements</a></li>
+                        <li><a href="#" class="nav-link" data-tab="admin-analytics">Analytics</a></li>
+                        <li><a href="#" class="nav-link" data-tab="admin-feedback">User Feedback</a></li>
+                        <li><a href="#" class="nav-link" data-tab="admin-profile">My Profile</a></li>
+                    </ul>
+                </div>
+                
+                <div class="main-content">
+                    <div class="announcements-section">
+                        <h3>College Announcements</h3>
+                        <div id="admin-announcements">
+                            </div>
+                    </div>
+                    
+                    <div id="admin-users" class="tab-content active">
+                        <h2>User Management</h2>
+                        
+                        <div class="admin-actions">
+                            <button id="create-team-account" class="btn-primary">Create Team Account</button>
+                            <button id="view-all-users" class="btn-secondary">View All Users</button>
+                        </div>
+                        
+                        <div class="create-team-form" id="create-team-form" style="display: none; margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+                            <h3>Create New Team Account</h3>
+                            <form id="admin-create-team-form">
+                                <div class="form-group">
+                                    <label for="admin-team-email">Team Email</label>
+                                    <input type="email" id="admin-team-email" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="admin-team-password">Password</label>
+                                    <input type="password" id="admin-team-password" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="admin-team-name">Team Name</label>
+                                    <input type="text" id="admin-team-name" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="admin-team-code">Team Code</label>
+                                    <input type="text" id="admin-team-code" required>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="btn-primary">Create Team Account</button>
+                                    <button type="button" id="cancel-create-team" class="btn-secondary">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <div class="users-tabs">
+                            <button class="user-tab active" data-tab="students-tab">Students</button>
+                            <button class="user-tab" data-tab="teams-tab">Teams</button>
+                        </div>
+                        
+                        <div class="users-list-container">
+                            <div id="students-tab" class="user-tab-content active">
+                                <h3>Student Accounts</h3>
+                                <div class="users-list" id="admin-students-list">
+                                    </div>
+                            </div>
+                            
+                            <div id="teams-tab" class="user-tab-content">
+                                <h3>Team Accounts</h3>
+                                <div class="users-list" id="admin-teams-list">
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="admin-events" class="tab-content">
+                        <h2>Event Management</h2>
+                        <p><em><br></em></p>   <!-- note : only team event can see -->
+                        <div class="events-container" id="admin-events-list">
+                            </div>
+                    </div>
+                    
+                    <div id="admin-announcements-tab" class="tab-content">
+                        <h2>Manage Announcements</h2>
+                        
+                        <div class="create-announcement-form" style="margin-bottom: 30px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+                            <h3>Create New Announcement</h3>
+                            <form id="admin-create-announcement-form">
+                                <div class="form-group">
+                                    <label for="announcement-title">Title</label>
+                                    <input type="text" id="announcement-title" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="announcement-message">Message</label>
+                                    <textarea id="announcement-message" rows="4" required></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn-primary">Create Announcement</button>
+                            </form>
+                        </div>
+                        
+                        <h3>Existing Announcements</h3>
+                        <div id="admin-announcements-list">
+                            </div>
+                    </div>
+                    
+                    <div id="admin-analytics" class="tab-content">
+                        <h2>Platform Analytics</h2>
+                        <div class="analytics-container">
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <div class="stat-number" id="total-users">0</div>
+                                    <div class="stat-label">Total Users</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number" id="total-events">0</div>
+                                    <div class="stat-label">Total Events</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number" id="total-students">0</div>
+                                    <div class="stat-label">Students</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number" id="total-teams">0</div>
+                                    <div class="stat-label">Teams</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number" id="total-feedback">0</div>
+                                    <div class="stat-label">Feedback</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number" id="total-announcements">0</div>
+                                    <div class="stat-label">Announcements</div>
+                                </div>
+                            </div>
+                            
+                            <div class="recent-activity">
+                                <h3>Recent Activity</h3>
+                                <div id="recent-activity-list">
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="admin-feedback" class="tab-content">
+                        <h2>User Feedback</h2>
+                        <div id="admin-feedback-list">
+                            </div>
+                    </div>
+                    
+                    <div id="admin-profile" class="tab-content">
+                        <h2>My Profile</h2>
+                        <div class="profile-container">
+                            <div class="profile-header">
+                                <div class="profile-avatar-large" id="admin-profile-avatar">A</div>
+                                <div class="profile-details">
+                                    <h3 id="admin-profile-fullname"></h3>
+                                    <p id="admin-profile-email-full"></p>
+                                    <p>Account Type: Administrator</p>
+                                </div>
+                            </div>
+                            
+                            <div class="profile-form">
+                                <h3>Edit Profile Information</h3>
+                                <form id="admin-profile-form">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="admin-profile-name-input">Full Name</label>
+                                            <input type="text" id="admin-profile-name-input" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="admin-profile-phone">Phone Number</label>
+                                            <input type="tel" id="admin-profile-phone">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="admin-profile-department">Department</label>
+                                        <input type="text" id="admin-profile-department">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="admin-profile-bio">Bio/Description</label>
+                                        <textarea id="admin-profile-bio" rows="4" placeholder="Tell us about yourself..."></textarea>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn-primary">Update Profile</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="event-popup-overlay" class="event-popup-overlay hidden">
+        <div class="event-popup">
+            <div class="event-popup-header">
+                <h2 class="event-popup-title" id="popup-event-title">Event Title</h2>
+                <button class="close-popup" id="close-event-popup">&times;</button>
+            </div>
+            <div class="event-popup-content">
+                <div class="event-popup-meta">
+                    <div class="event-popup-meta-item">
+                        <strong>Date:</strong> <span id="popup-event-date"></span>
+                    </div>
+                    <div class="event-popup-meta-item">
+                        <strong>Time:</strong> <span id="popup-event-time"></span>
+                    </div>
+                    <div class="event-popup-meta-item" id="popup-event-location-container">
+                        <strong>Location:</strong> <span id="popup-event-location"></span>
+                    </div>
+                    <div class="event-popup-meta-item">
+                        <strong>Type:</strong> <span id="popup-event-type"></span>
+                    </div>
+                    <div class="event-popup-meta-item">
+                        <strong>Created by:</strong> <span id="popup-event-creator"></span>
+                    </div>
+                </div>
+                <div class="event-popup-description" id="popup-event-description">
+                    Event description will appear here.
+                </div>
+            </div>
+            <div class="event-popup-actions" id="popup-event-actions">
+                </div>
+        </div>
+    </div>
+
+    <div id="contact-team-overlay" class="contact-form-overlay hidden">
+        <div class="contact-form">
+            <div class="contact-form-header">
+                <h2 class="contact-form-title">Contact Team</h2>
+                <button class="close-popup" id="close-contact-form">&times;</button>
+            </div>
+            <div class="contact-form-content">
+                <div class="form-group">
+                    <label for="contact-message">Your Message</label>
+                    <textarea id="contact-message" rows="5" required placeholder="Type your message to the team..."></textarea>
+                </div>
+                <input type="hidden" id="contact-team-email">
+            </div>
+            <div class="contact-form-actions">
+                <button type="button" id="send-message" class="btn-primary">Send Message</button>
+                <button type="button" id="cancel-contact" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="bplus-tree.js"></script>
+    <script src="events.js"></script>
+    <script src="auth.js"></script>
+    <script src="dashboard.js"></script>
+    
+    <script>
+        // User tabs functionality for admin dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            const userTabs = document.querySelectorAll('.user-tab');
+            const userTabContents = document.querySelectorAll('.user-tab-content');
+            
+            userTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs and contents
+                    userTabs.forEach(t => t.classList.remove('active'));
+                    userTabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding content
+                    this.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
